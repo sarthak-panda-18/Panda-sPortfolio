@@ -3,6 +3,7 @@ import { LenisProvider } from './hooks/useLenis';
 import { ThemeProvider } from './hooks/useTheme';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
+import { HeroPortraitBackdrop } from './components/HeroPortraitBackdrop';
 import { Footer } from './components/Footer';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
@@ -51,12 +52,13 @@ export default function App() {
           onClose={() => setShowPreloader(false)}
         />
 
-        {/* 2. Persistent 3D Canvas Background Layer (Transparent, Pointer-events-none) */}
+        {/* 2. Persistent Hero Backdrop + 3D Canvas Layer */}
         <div
           id="canvas-root-container"
           className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
           aria-hidden="true"
         >
+          <HeroPortraitBackdrop isReady={!showPreloader} />
           {shouldMount3D && (
             <Suspense fallback={null}>
               <Scene isReady={!showPreloader} />

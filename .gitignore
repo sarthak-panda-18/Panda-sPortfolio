@@ -27,3 +27,16 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+
+# Personal images
+public/preloader-portrait.*
+public/profile.*
+src/assets/profile.*
+*.jpg
+*.jpeg
+# Personal images
+public/preloader-portrait.*
+public/profile.*
+src/assets/profile.*
+*.jpg
+*.jpeg

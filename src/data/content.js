@@ -163,6 +163,32 @@ export const projects = [
     image: "",
   },
   {
+    id: "focus-guard",
+    title: "FocusGuard",
+    tag: "Windows Screen-Time Tracker & Distraction Blocker",
+    summary:
+      "Native Windows screen-time tracker and Focus Mode application published on the Microsoft Store. Tracks active foreground app usage locally with idle detection, enforces timed Strict Mode sessions that survive restarts, and blocks distracting apps and website categories system-wide via Windows hosts rules.",
+    highlights: [
+      "Built native Windows desktop application with C#, .NET 8, WinUI 3, and the Windows App SDK packaged as MSIX",
+      "Implemented foreground app screen-time tracking with automatic 5-minute idle exclusion and local-only storage",
+      "Engineered timed Strict Mode focus sessions persisted across restarts with distracting-app blocking",
+      "Integrated system-wide domain blocking via Windows hosts rules and refreshable StevenBlack category lists",
+    ],
+    stack: [
+      "C#",
+      ".NET 8",
+      "WinUI 3",
+      "Windows App SDK",
+      "XAML",
+      "MSIX",
+      "Microsoft Store",
+    ],
+    liveUrl: "https://apps.microsoft.com/detail/9NT95FD2SQLJ?hl=en-us&gl=IN&ocid=pdpshare",
+    liveActionText: "Microsoft Store",
+    githubUrl: "https://github.com/sarthak-panda-18/FocusGuard",
+    image: "",
+  },
+  {
     id: "get-your-tasks-done",
     title: "GetYourTasksDone",
     tag: "Full-Stack Task Management App",

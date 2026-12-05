@@ -1,7 +1,6 @@
 import React, { Component, useEffect, useState, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { LIGHTING, CAMERA } from './constants';
-import { HeroCluster } from './HeroCluster';
 import { SectionAccents } from './SectionAccents';
 import { initMouseTracking } from './mouseStore';
 import { updateMaterialsTheme } from './materials';
@@ -92,14 +91,6 @@ function SceneContent({ isReady, isMobile, isLowPower, prefersReducedMotion, isD
           position={[5, -2, -3]}
         />
       )}
-
-      {/* Hero Still Life Arrangement */}
-      <HeroCluster
-        isReady={isReady}
-        isMobile={isMobile}
-        isLowPower={isLowPower}
-        prefersReducedMotion={prefersReducedMotion}
-      />
 
       {/* Section Peripheral Accents */}
       <SectionAccents

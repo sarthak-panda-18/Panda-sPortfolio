@@ -1,7 +1,7 @@
 /**
  * Interactive 3D State Store.
- * Allows foreground UI controls to directly manipulate 3D shaders,
- * physics modes, and particle explosions without re-rendering the whole scene.
+ * Allows foreground UI controls and direct pointer interaction to manipulate
+ * 3D shaders, physics modes, click impulses, and drag resets.
  */
 
 export const interactive3DStore = {
@@ -11,6 +11,8 @@ export const interactive3DStore = {
   impulseTime: 0,
   explodeTimer: null,
   hoveredShapeIndex: null,
+  hasMovedShapes: false,
+  resetNonce: 0,
   listeners: new Set(),
 
   setMaterialMode(mode) {
@@ -46,7 +48,20 @@ export const interactive3DStore = {
   },
 
   setHoveredShape(index) {
+    if (this.hoveredShapeIndex === index) return;
     this.hoveredShapeIndex = index;
+    this.notify();
+  },
+
+  setHasMovedShapes(moved) {
+    if (this.hasMovedShapes === moved) return;
+    this.hasMovedShapes = moved;
+    this.notify();
+  },
+
+  resetShapes() {
+    this.resetNonce += 1;
+    this.hasMovedShapes = false;
     this.notify();
   },
 
