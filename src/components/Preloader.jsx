@@ -101,7 +101,7 @@ function PreloaderStage({ onClose }) {
         opacity: prefersReducedMotion ? 0 : [1, 1, 0],
         transition: prefersReducedMotion
           ? { duration: 0.2, ease: EASE }
-          : { duration: 0.86, times: [0, 0.92, 1], ease: 'linear' },
+          : { duration: 1.32, times: [0, 0.92, 1], ease: 'linear' },
       }}
       onClick={() => handleDismiss(false)}
       onPointerMove={handlePointerMove}
@@ -172,160 +172,60 @@ function PreloaderStage({ onClose }) {
         />
       )}
 
-      {/* 2. Cinema Title Card Centerpiece (Optical Focus Lock + Ink Reveal) */}
+      {/* 2. Full-Viewport Portrait Preloader with Camera-Iris Portal Exit */}
       <motion.div
-        initial={{ opacity: 1, scale: 1, y: 0 }}
+        initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.98 }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+          rotate: 0,
+          clipPath: 'circle(150% at 50% 50%)',
+          transition: { duration: prefersReducedMotion ? 0.15 : 0.45, ease: EASE },
+        }}
         exit={
           prefersReducedMotion
-            ? { opacity: 0, transition: { duration: 0.16, ease: EASE } }
+            ? { opacity: 0, transition: { duration: 0.18, ease: EASE } }
             : {
-                opacity: 0,
-                scale: 1.05,
-                filter: 'blur(6px)',
-                transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] },
+                clipPath: 'circle(0% at 50% 50%)',
+                scale: 1.18,
+                rotate: -6,
+                transition: { duration: 1.25, ease: [0.76, 0, 0.24, 1] },
               }
         }
-        className="relative z-10 w-full max-w-3xl mx-auto px-6 flex flex-col items-center justify-center text-center will-change-transform"
+        className="relative z-10 w-full h-full bg-white flex items-center justify-center will-change-transform"
       >
         <div
           ref={cardTiltRef}
-          className="w-full flex flex-col items-center transition-transform duration-200 ease-out will-change-transform"
+          className="relative w-full h-full flex items-center justify-center transition-transform duration-200 ease-out will-change-transform"
         >
-          {/* Quiet Terracotta Hairline Accent */}
-          <motion.div
-            aria-hidden="true"
-            initial={{ scaleX: prefersReducedMotion ? 1 : 0, opacity: prefersReducedMotion ? 0.85 : 0 }}
-            animate={{ scaleX: 1, opacity: 0.85 }}
-            transition={{ duration: prefersReducedMotion ? 0.1 : 0.65, ease: [0.19, 1, 0.22, 1] }}
-            className="w-10 h-[1px] bg-[#EA7E54] mb-4 origin-center"
+          <img
+            src="/preloader-portrait.jpg"
+            alt="Sarthak Panda"
+            className="w-full h-full object-contain select-none pointer-events-none"
           />
-
-          {/* Per-Word Staggered Serif Prelude */}
-          <p className="font-serif italic text-base sm:text-lg text-[#C8C6C0] tracking-wide mb-2 flex items-center justify-center gap-1.5 overflow-hidden">
-            {WORDS.map((word, idx) => (
-              <motion.span
-                key={word}
-                initial={prefersReducedMotion ? { opacity: 1 } : { y: '110%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{
-                  duration: prefersReducedMotion ? 0.12 : 0.55,
-                  delay: prefersReducedMotion ? 0 : 0.1 + idx * 0.08,
-                  ease: EASE,
-                }}
-                className="inline-block"
-              >
-                {word}
-              </motion.span>
-            ))}
-          </p>
-
-          {/* Optical Focus Lock + Cursive Ink Signature */}
-          <div className="relative flex flex-col items-center justify-center w-full overflow-visible">
-            <motion.p
-              initial={
-                prefersReducedMotion
-                  ? { opacity: 1 }
-                  : {
-                      clipPath: 'inset(-30% 106% -30% -10%)',
-                      filter: 'blur(5px)',
-                      scale: 1.03,
-                      opacity: 0.65,
-                    }
-              }
-              animate={{
-                clipPath: 'inset(-30% -10% -30% -10%)',
-                filter: 'blur(0px)',
-                scale: 1,
-                opacity: 1,
-                transitionEnd: { clipPath: 'none', filter: 'none' },
-              }}
-              transition={{
-                clipPath: {
-                  duration: prefersReducedMotion ? 0.15 : 1.1,
-                  delay: prefersReducedMotion ? 0 : 0.32,
-                  ease: [0.42, 0, 0.58, 1],
-                },
-                filter: {
-                  duration: prefersReducedMotion ? 0.15 : 0.95,
-                  delay: prefersReducedMotion ? 0 : 0.36,
-                  ease: EASE,
-                },
-                scale: {
-                  duration: prefersReducedMotion ? 0.15 : 1.05,
-                  delay: prefersReducedMotion ? 0 : 0.32,
-                  ease: EASE,
-                },
-                opacity: { duration: 0.4, delay: prefersReducedMotion ? 0 : 0.32 },
-              }}
-              className="font-hand font-normal text-[2.2rem]/[1.32] sm:text-[2.75rem]/[1.32] md:text-[3.35rem]/[1.32] !leading-[1.32] text-[#F4F0EA] md:whitespace-nowrap text-center px-3 pt-1.5 pb-1"
-            >
-              Sarthak Panda&apos;s{' '}
-              <span className="text-[#EA7E54] whitespace-nowrap">portfolio</span>
-            </motion.p>
-
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 420 14"
-              fill="none"
-              className="w-[74%] max-w-[260px] sm:max-w-[340px] h-2.5 mx-auto mt-1 overflow-visible pointer-events-none block"
-            >
-              <motion.path
-                d="M 8 9 Q 210 2, 412 9"
-                stroke="#EA7E54"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                initial={{
-                  pathLength: prefersReducedMotion ? 1 : 0,
-                  opacity: prefersReducedMotion ? 0.9 : 0,
-                }}
-                animate={{ pathLength: 1, opacity: 0.9 }}
-                transition={{
-                  pathLength: {
-                    duration: prefersReducedMotion ? 0.1 : 0.85,
-                    delay: prefersReducedMotion ? 0 : 0.85,
-                    ease: [0.35, 0.05, 0.35, 1],
-                  },
-                  opacity: {
-                    duration: 0.15,
-                    delay: prefersReducedMotion ? 0 : 0.85,
-                  },
-                }}
-              />
-            </svg>
-          </div>
-
           {/* Interactive Keyboard Enter Prompt */}
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0.15 : 0.55,
-              delay: prefersReducedMotion ? 0 : 1.1,
-              ease: EASE,
-            }}
-            className="mt-7"
-          >
+          <div className="absolute bottom-6 inset-x-0 flex justify-center pointer-events-auto">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 handleDismiss(true);
               }}
-              className="group inline-flex flex-wrap items-center justify-center gap-2 text-[11px] font-sans tracking-[0.16em] uppercase text-[#A4A3AC] hover:text-[#F4F0EA] transition-colors duration-fast cursor-pointer bg-transparent border-0 p-2"
+              className="group inline-flex flex-wrap items-center justify-center gap-2 text-[11px] font-sans tracking-[0.16em] uppercase text-[#555555] hover:text-[#111111] transition-colors duration-fast cursor-pointer bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-black/10"
             >
               <span>Press</span>
-              <kbd className="px-2 py-0.5 rounded-[4px] border border-white/20 bg-white/[0.04] text-[10px] font-mono text-[#F4F0EA] group-hover:border-[#EA7E54]/80 group-hover:bg-[#EA7E54]/10 transition-colors duration-fast">
+              <kbd className="px-2 py-0.5 rounded-[4px] border border-black/20 bg-black/[0.04] text-[10px] font-mono text-[#111111] group-hover:border-[#EA7E54] group-hover:bg-[#EA7E54]/10 transition-colors duration-fast">
                 Space
               </kbd>
               <span>or</span>
-              <kbd className="px-2 py-0.5 rounded-[4px] border border-white/20 bg-white/[0.04] text-[10px] font-mono text-[#F4F0EA] group-hover:border-[#EA7E54]/80 group-hover:bg-[#EA7E54]/10 transition-colors duration-fast">
+              <kbd className="px-2 py-0.5 rounded-[4px] border border-black/20 bg-black/[0.04] text-[10px] font-mono text-[#111111] group-hover:border-[#EA7E54] group-hover:bg-[#EA7E54]/10 transition-colors duration-fast">
                 Enter
               </kbd>
               <span className="text-[#EA7E54] group-hover:translate-x-0.5 transition-transform duration-fast">
                 →
               </span>
             </button>
-          </motion.div>
+          </div>
         </div>
       </motion.div>
     </motion.div>

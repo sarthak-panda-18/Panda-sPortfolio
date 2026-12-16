@@ -7,6 +7,7 @@ export const profile = {
   name: "Sarthak Panda",
   roles: [
     "Full-Stack Developer",
+    "Vibe Coder",
     "React and Node.js Builder",
     "Curious Problem Solver",
   ],
@@ -103,6 +104,32 @@ export const projects = [
     image: "",
   },
   {
+    id: "focus-guard",
+    title: "FocusGuard",
+    tag: "Windows Screen-Time Tracker & Distraction Blocker",
+    summary:
+      "Native Windows screen-time tracker and Focus Mode application published on the Microsoft Store. Tracks active foreground app usage locally with idle detection, enforces timed Strict Mode sessions that survive restarts, and blocks distracting apps and website categories system-wide via Windows hosts rules.",
+    highlights: [
+      "Built native Windows desktop application with C#, .NET 8, WinUI 3, and the Windows App SDK packaged as MSIX",
+      "Implemented foreground app screen-time tracking with automatic 5-minute idle exclusion and local-only storage",
+      "Engineered timed Strict Mode focus sessions persisted across restarts with distracting-app blocking",
+      "Integrated system-wide domain blocking via Windows hosts rules and refreshable StevenBlack category lists",
+    ],
+    stack: [
+      "C#",
+      ".NET 8",
+      "WinUI 3",
+      "Windows App SDK",
+      "XAML",
+      "MSIX",
+      "Microsoft Store",
+    ],
+    liveUrl: "https://apps.microsoft.com/detail/9NT95FD2SQLJ?hl=en-us&gl=IN&ocid=pdpshare",
+    liveActionText: "Microsoft Store",
+    githubUrl: "https://github.com/sarthak-panda-18/FocusGuard",
+    image: "",
+  },
+  {
     id: "credit-lens",
     title: "CreditLens",
     tag: "Loan Affordability & Repayment Intelligence Platform",
@@ -160,32 +187,6 @@ export const projects = [
     liveUrl: "",
     liveActionText: "",
     githubUrl: "https://github.com/sarthak-panda-18/FarmFlow",
-    image: "",
-  },
-  {
-    id: "focus-guard",
-    title: "FocusGuard",
-    tag: "Windows Screen-Time Tracker & Distraction Blocker",
-    summary:
-      "Native Windows screen-time tracker and Focus Mode application published on the Microsoft Store. Tracks active foreground app usage locally with idle detection, enforces timed Strict Mode sessions that survive restarts, and blocks distracting apps and website categories system-wide via Windows hosts rules.",
-    highlights: [
-      "Built native Windows desktop application with C#, .NET 8, WinUI 3, and the Windows App SDK packaged as MSIX",
-      "Implemented foreground app screen-time tracking with automatic 5-minute idle exclusion and local-only storage",
-      "Engineered timed Strict Mode focus sessions persisted across restarts with distracting-app blocking",
-      "Integrated system-wide domain blocking via Windows hosts rules and refreshable StevenBlack category lists",
-    ],
-    stack: [
-      "C#",
-      ".NET 8",
-      "WinUI 3",
-      "Windows App SDK",
-      "XAML",
-      "MSIX",
-      "Microsoft Store",
-    ],
-    liveUrl: "https://apps.microsoft.com/detail/9NT95FD2SQLJ?hl=en-us&gl=IN&ocid=pdpshare",
-    liveActionText: "Microsoft Store",
-    githubUrl: "https://github.com/sarthak-panda-18/FocusGuard",
     image: "",
   },
   {
@@ -358,6 +359,7 @@ export const internships = [
     duration: "1 Month",
     mentor: "Mr. Aakash",
     credential: "Certificate of Completion • MSME & ISO 9001 Certified",
+    credentialUrl: "https://lnkd.in/p/grTvcr2i",
     verifier: "Surendharan TG (Program Coordinator)",
     summary:
       "Completed a one-month virtual Full-Stack Developer internship delivering two deployed web applications focused on responsive architecture, WCAG 2.1 AA accessibility, technical SEO, 3D WebGL performance, and Vercel deployment.",
@@ -506,6 +508,21 @@ export const education = [
 ];
 
 export const certifications = [
+  {
+    title: "NPTEL Certification",
+    issuer: "NPTEL",
+    url: "https://lnkd.in/p/grTvcr2i",
+  },
+  {
+    title: "AWS",
+    issuer: "Amazon Web Services",
+    url: "https://lnkd.in/p/grTvcr2i",
+  },
+  {
+    title: "Problem Solving using C",
+    issuer: "Certification",
+    url: "https://lnkd.in/p/grTvcr2i",
+  },
   {
     title: "Python Foundation",
     issuer: "Infosys Springboard",

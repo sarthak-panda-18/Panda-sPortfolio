@@ -27,7 +27,7 @@ export function Education() {
             {education.map((edu) => (
               <div
                 key={`${edu.degree}-${edu.institution}`}
-                className="flex flex-col justify-between bg-surface border border-hairline rounded-card p-8 h-full"
+                className="flex flex-col bg-surface border border-hairline rounded-card p-8"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-4">

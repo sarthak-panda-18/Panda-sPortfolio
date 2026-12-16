@@ -24,11 +24,12 @@ export function LenisProvider({ children }) {
     }
 
     const instance = new Lenis({
-      duration: 1.2,
+      duration: 0.75,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      lerp: 0.1,
+      lerp: 0.14,
       smoothWheel: true,
-      touchMultiplier: 1.2,
+      wheelMultiplier: 1.35,
+      touchMultiplier: 1.4,
     });
 
     lenisRef.current = instance;

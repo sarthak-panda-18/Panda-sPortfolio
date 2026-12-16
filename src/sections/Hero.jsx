@@ -5,8 +5,10 @@ import {
   Linkedin,
   Code2,
   Award,
+  FileText,
 } from 'lucide-react';
 import { CodeChefIcon } from '../components/CodeChefIcon';
+import { InteractiveConfigCard } from '../components/InteractiveConfigCard';
 import { profile, hero, social, contact } from '../data/content';
 import { Button } from '../components/Button';
 import {
@@ -109,7 +111,7 @@ export function Hero({ isReady = true }) {
       aria-label="Introduction"
       className="section min-h-[100svh] flex flex-col justify-center relative pt-28 md:pt-32 pb-16 bg-transparent"
     >
-      <div className="max-w-content mx-auto px-6 w-full flex-grow flex flex-col justify-center">
+      <div className="max-w-content mx-auto px-6 w-full flex-grow flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12 justify-center">
         {/* Left-aligned text container (Desktop: ~58% width to ensure zero overlap with right 3D cluster) */}
         <div
           ref={textColumnRef}
@@ -209,6 +211,16 @@ export function Hero({ isReady = true }) {
               <Button variant="outline" href="#contact" ariaLabel="Get in touch with Sarthak">
                 {hero.secondaryCta}
               </Button>
+              <a
+                href="/Sarthak_Panda_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View and download Sarthak Panda's Resume"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill border border-hairline bg-surface text-forest hover:text-clay hover:border-clay/60 transition-all duration-fast text-sm font-medium"
+              >
+                <FileText size={16} strokeWidth={1.6} />
+                <span>Resume</span>
+              </a>
             </motion.div>
 
             {/* 6. Social Links Row (Including LinkedIn) */}
@@ -237,6 +249,35 @@ export function Hero({ isReady = true }) {
             )}
           </motion.div>
         </div>
+
+        {/* Right Column: Interactive Developer Config Card */}
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+          animate={isReady ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
+          className="hidden lg:block w-full max-w-md shrink-0 relative"
+        >
+          {/* Handwritten Scribble Annotation */}
+          <div
+            aria-hidden="true"
+            className="absolute -top-8 right-3 flex items-center gap-1.5 text-clay font-hand text-base -rotate-3 select-none pointer-events-none"
+          >
+            <span>always shipping</span>
+            <svg width="24" height="18" viewBox="0 0 24 18" fill="none" className="translate-y-1">
+              <path
+                d="M2 2C10 2 16 6 18 15M18 15L13 12M18 15L21 10"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <InteractiveConfigCard
+            profile={profile}
+            currentRole={profile.roles[currentRoleIndex]}
+          />
+        </motion.div>
       </div>
     </section>
   );

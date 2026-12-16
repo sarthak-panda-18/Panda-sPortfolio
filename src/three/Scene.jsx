@@ -92,13 +92,6 @@ function SceneContent({ isReady, isMobile, isLowPower, prefersReducedMotion, isD
         />
       )}
 
-      {/* Section Peripheral Accents */}
-      <SectionAccents
-        isMobile={isMobile}
-        isLowPower={isLowPower}
-        prefersReducedMotion={prefersReducedMotion}
-      />
-
       {/* Development Performance Diagnostics */}
       <PerformanceGuard />
     </>
