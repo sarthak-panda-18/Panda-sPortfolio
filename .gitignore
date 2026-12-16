@@ -41,6 +41,3 @@ src/assets/profile.*
 *.jpg
 *.jpeg
 
-# Personal portrait images
-public/profile.jpg
-src/assets/profile.jpg
