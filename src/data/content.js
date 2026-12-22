@@ -501,7 +501,7 @@ export const education = [
     degree: "B.Tech in Computer Science and Engineering",
     institution: "Prasad V. Potluri Siddhartha Institute of Technology",
     period: "2024 to Present",
-    score: "CGPA 7.98",
+    score: "CGPA 8.26",
     description:
       "Undergraduate curriculum covering Data Structures, Algorithms, Database Management, Operating Systems, and Object-Oriented Software Engineering.",
   },
