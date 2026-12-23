@@ -130,6 +130,30 @@ export const projects = [
     image: "",
   },
   {
+    id: "focus-guard-android",
+    title: "FocusGuard Android",
+    tag: "Android Screen-Time Tracker & Distraction Blocker",
+    summary:
+      "Companion Android application for FocusGuard built to monitor mobile screen time, track foreground app usage, and enforce distraction-free Focus Mode sessions on the go with local-first privacy.",
+    highlights: [
+      "Built native Android digital-wellbeing companion to track per-app usage and daily screen-time metrics",
+      "Implemented customizable Focus Mode sessions to block distracting apps during deep-work intervals",
+      "Designed clean mobile-first UI with local-only data storage for user privacy",
+      "Structured modular Android codebase complementing the Windows FocusGuard ecosystem",
+    ],
+    stack: [
+      "Kotlin",
+      "Android",
+      "Jetpack Compose",
+      "UsageStatsManager",
+      "SQLite",
+    ],
+    liveUrl: "https://github.com/sarthak-panda-18/FocusGuardAndroid",
+    liveActionText: "Explore Repository",
+    githubUrl: "https://github.com/sarthak-panda-18/FocusGuardAndroid",
+    image: "",
+  },
+  {
     id: "credit-lens",
     title: "CreditLens",
     tag: "Loan Affordability & Repayment Intelligence Platform",

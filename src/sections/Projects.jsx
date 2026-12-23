@@ -6,8 +6,8 @@ import { Github, CheckCircle2, ArrowUpRight, Globe, Plus } from 'lucide-react';
 
 export function Projects() {
   const [expandedId, setExpandedId] = useState(null);
-  const featuredProjects = projects.slice(0, 2);
-  const otherProjects = projects.slice(2);
+  const featuredProjects = projects.slice(0, 3);
+  const otherProjects = projects.slice(3);
   return (
     <section
       id="projects"
